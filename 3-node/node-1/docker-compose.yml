@@ -1,0 +1,35 @@
+version: '3.8'
+
+# =============================================================
+#  MySQL InnoDB Cluster — 3 Node
+#
+#  Sesuaikan pada extra_hosts dan MYSQL_ROOT_ASSWORD
+#  Pada ./config/node1.cnf, sesuaikan IP Address dan bagian "Group Replication plugin"
+# =============================================================
+
+volumes:
+  mysql-node1-data:
+
+services:
+  mysql-node1:
+    image: mysql/mysql-server:8.0
+    container_name: mysql-node1
+    hostname: mysql-node1
+    extra_hosts:
+      - "ho-mysql-node1:10.204.20.131"
+      - "ho-mysql-node2:10.204.20.132"
+      - "ho-mysql-node3:10.204.20.133"
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - mysql-node1-data:/var/lib/mysql
+      - ./config/node1.cnf:/etc/my.cnf:ro
+    environment:
+      MYSQL_ROOT_PASSWORD: "RootPassw0rd"
+      MYSQL_ROOT_HOST: "%"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pRootPassw0rd"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 60s

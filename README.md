@@ -12,3 +12,7 @@
 
 ## Testing script bisa menggunakan pada file berikut ini
 - ./test-script/insert-mysql.py
+- akan melakukan insert random string setiap 1 detik
+- file ini untuk melihat bagaimana mysql-router bekerja untuk insert data
+- bertujuan untuk mengetahui lag yang akan terjadi jika primary tiba-tiba unreacheable, entah restart atau stop
+- selain itu bertujuan untuk melihat berapa lama primary akan aktif di node lain

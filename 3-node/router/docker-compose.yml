@@ -1,3 +1,9 @@
+# =============================================================
+#  MySQL InnoDB Cluster — 3 Node
+#
+#  Sesuaikan pada MYSQL_ROOT_ASSWORD dan MYSQL_HOST ke arah salah satu node
+# =============================================================
+
 services:
 
   mysql-router:

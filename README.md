@@ -10,3 +10,5 @@
 - berjalan di 3 vm berbeda
 - network mode menggunakan "host", sehingga harus open port di firewalld
 
+## Testing script bisa menggunakan pada file berikut ini
+- ./test-script/insert-mysql.py
